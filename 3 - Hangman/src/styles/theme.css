@@ -1,0 +1,251 @@
+/**
+ * University of La Laguna
+ * Higher School of Engineering and Technology
+ * Degree in Computer Engineering
+ * Interactive Application Programming
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 7 2026
+ * @desc Shared theme — identical in every app of the MVC Projects in TypeScript collection.
+ *       Defines the colour palette, the page layout (header, main, footer),
+ *       reusable components (panels, buttons, inputs, tags) and the diagram page.
+ */
+
+/* ── Palette ─────────────────────────────────────────────────────────── */
+
+:root {
+  --bg:        #111111;
+  --surface:   #161616;
+  --border:    #30363d;
+  --accent:    #90fb86;
+  --accent-bg: rgba(144, 251, 134, 0.15);
+  --text:      #e6edf3;
+  --muted:     #8b949e;
+  --error:     #f85149;
+  --warning:   #f5c542;
+  --info:      #58a6ff;
+  --font:      'Courier New', monospace;
+  --header-h:  56px;
+  --footer-h:  40px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-h);
+  padding: 0 1.2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  min-width: 0;
+  font-size: clamp(1.1rem, 4vw, 1.875rem);
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.app-nav a {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.app-nav a:hover { color: var(--accent); border-color: var(--accent); }
+
+.app-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--footer-h);
+  padding: 0 1.2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ── Components ──────────────────────────────────────────────────────── */
+
+canvas { display: block; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus { border-color: var(--accent); }
+
+input[type='range'],
+input[type='checkbox'] { accent-color: var(--accent); cursor: pointer; }
+
+.btn {
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  padding: 0.35rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.btn:hover:not(:disabled) { background: var(--accent); color: var(--bg); }
+
+.btn--primary { background: var(--accent); color: var(--bg); }
+.btn--primary:hover:not(:disabled) { opacity: 0.85; }
+
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.tag--accent  { color: var(--accent);  border-color: var(--accent); }
+.tag--warning { color: var(--warning); border-color: var(--warning); }
+.tag--info    { color: var(--info);    border-color: var(--info); }
+.tag--error   { color: var(--error);   border-color: var(--error); }
+
+.status { font-size: 0.8rem; color: var(--muted); }
+.status--error   { color: var(--error); }
+.status--success { color: var(--accent); }
+
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Diagram page ────────────────────────────────────────────────────── */
+
+.diagram-intro {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+
+.diagram-intro h2 {
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.diagram-intro p {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.diagram {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 1rem 3rem;
+}
+
+.diagram .mermaid {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Small screens ───────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .app-header { padding: 0 0.75rem; gap: 0.5rem; }
+  .app-nav { gap: 0.3rem; }
+  .app-nav a { padding: 0.2rem 0.45rem; font-size: 0.7rem; }
+  .app-footer { padding: 0 0.75rem; font-size: 0.65rem; }
+}

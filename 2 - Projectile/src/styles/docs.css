@@ -1,0 +1,95 @@
+/**
+ * University of La Laguna
+ * Higher School of Engineering and Technology
+ * Degree in Computer Engineering
+ * Interactive Application Programming
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 7 2026
+ * @desc TypeDoc custom stylesheet — gives the generated documentation
+ *       the same palette and font as the apps (shared by every app).
+ */
+
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --color-background: #111111;
+  --color-background-secondary: #161616;
+  --color-background-warning: #3b2e00;
+  --color-warning-text: #f5c542;
+  --color-accent: #30363d;
+  --color-active-menu-item: #1f1f1f;
+  --color-text: #e6edf3;
+  --color-text-aside: #8b949e;
+  --color-link: #90fb86;
+  --color-focus-outline: #90fb86;
+  --color-icon-background: #161616;
+  --color-icon-text: #e6edf3;
+  --color-document: #90fb86;
+  --color-comment-tag: #8b949e;
+  --color-comment-tag-text: #111111;
+  --color-ts-keyword: #ff7b72;
+  --color-ts-project: #90fb86;
+  --color-ts-module: #90fb86;
+  --color-ts-namespace: #90fb86;
+  --color-ts-class: #90fb86;
+  --color-ts-interface: #58a6ff;
+  --color-ts-type-alias: #d2a8ff;
+  --color-ts-function: #f5c542;
+  --color-ts-method: #f5c542;
+  --color-ts-property: #79c0ff;
+  --color-ts-accessor: #79c0ff;
+  --color-ts-constructor: #f5c542;
+  --color-ts-constructor-signature: #f5c542;
+  --color-ts-get-signature: #79c0ff;
+  --color-ts-set-signature: #79c0ff;
+  --color-ts-variable: #79c0ff;
+  --color-ts-enum: #d2a8ff;
+  --color-ts-enum-member: #79c0ff;
+  --color-ts-parameter: #79c0ff;
+  --color-ts-type-parameter: #d2a8ff;
+  --color-ts-call-signature: #f5c542;
+  --color-ts-index-signature: #79c0ff;
+  --color-ts-reference: #90fb86;
+  --color-scheme: dark;
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+}
+
+.tsd-page-toolbar,
+.tsd-page-toolbar .tsd-toolbar-contents {
+  background-color: #111111;
+  border-bottom-color: #30363d;
+}
+
+.tsd-page-toolbar .title {
+  color: #90fb86;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+#tsd-toolbar-links a {
+  height: auto;
+  align-self: center;
+  line-height: 1.4;
+  color: #8b949e;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 0.25rem 0.7rem;
+  margin-left: 0.5rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+#tsd-toolbar-links a:hover {
+  color: #90fb86;
+  border-color: #90fb86;
+  text-decoration: none;
+}
+
+pre,
+code {
+  background-color: #161616;
+}

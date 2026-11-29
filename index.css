@@ -1,0 +1,68 @@
+/**
+ * University of La Laguna
+ * Higher School of Engineering and Technology
+ * Degree in Computer Engineering
+ * Interactive Application Programming
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 7 2026
+ * @desc Index styles
+ */
+
+body {
+  background: #111;
+  color: #ddd;
+  font-family: sans-serif;
+  max-width: 560px;
+  margin: 80px auto;
+  padding: 0 24px;
+}
+
+h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid #222;
+}
+
+li {
+  border-bottom: 1px solid #222;
+}
+
+li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s;
+}
+
+li a:hover { color: #fff; }
+
+li a span {
+  font-size: 0.75rem;
+  color: #555;
+}

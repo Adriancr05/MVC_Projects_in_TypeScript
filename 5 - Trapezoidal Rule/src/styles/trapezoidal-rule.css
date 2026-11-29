@@ -1,0 +1,73 @@
+/**
+ * University of La Laguna
+ * Higher School of Engineering and Technology
+ * Degree in Computer Engineering
+ * Interactive Application Programming
+ *
+ * @author Adrián Castro Rodríguez
+ * @since May 12 2026
+ * @desc Trapezoidal Rule styles (on top of the shared theme).
+ */
+
+.integral {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+}
+
+.controls {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-self: center;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.controls .heading { margin-bottom: 0; }
+
+.controls .status { min-height: 1rem; }
+
+.integral__plot {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.integral__canvas {
+  flex: 1 1 auto;
+  min-height: 260px;
+  display: flex;
+  padding: 0.5rem;
+}
+
+.canvas-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.canvas-wrapper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.result {
+  text-align: center;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.result__value { color: var(--accent); font-size: 1.2rem; }
+
+@media (max-width: 760px) {
+  .integral { flex-direction: column; }
+  .controls { width: auto; align-self: stretch; max-height: none; }
+}

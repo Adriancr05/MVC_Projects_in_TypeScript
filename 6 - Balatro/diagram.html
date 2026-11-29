@@ -1,0 +1,209 @@
+<!--
+  University of La Laguna
+  Higher School of Engineering and Technology
+  Degree in Computer Engineering
+  Interactive Application Programming
+
+  @author Adrián Castro Rodríguez
+  @since May 5 2026
+  @desc Balatro — UML class diagram (MVC architecture).
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Adrián Castro Rodríguez">
+    <title>Balatro · Diagram</title>
+    <link rel="stylesheet" href="./src/styles/theme.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Balatro</h1>
+      <nav class="app-nav">
+        <a href="./">Back</a>
+      </nav>
+    </header>
+    <main class="app-main">
+      <section class="diagram-intro">
+        <h2>UML Class Diagram</h2>
+        <p>Architecture of the Balatro application following the Model-View-Controller pattern.</p>
+      </section>
+      <div class="diagram">
+        <pre class="mermaid">
+          classDiagram
+            direction TB
+
+            class BalatroController {
+              -BalatroModel model
+              -BalatroView view
+              -render() void
+              -handlePlayHand() void
+              -handleDiscard() void
+              -handleNewGame() void
+              -handleSortHand() void
+              -handleCardClick(index) void
+            }
+
+            class BalatroModel {
+              -Deck deck
+              -Card[] hand
+              -Set~number~ selectedIndices
+              -number score
+              -number handsLeft
+              -number discardsLeft
+              -boolean gameOver
+              -boolean won
+              +getState() BalatroState
+              +getSelectedCards() Card[]
+              +previewCurrentHand() HandResult
+              +toggleCardSelection(index) boolean
+              +playHand() HandResult
+              +discard() boolean
+              +sortHand() void
+              +newGame() void
+              -removeSelectedAndRefill() void
+            }
+
+            class Card {
+              +Suit suit
+              +Rank rank
+              +getChipValue() number
+              +getRank() number
+              +getSuit() string
+              +isRed() boolean
+              +toString() string
+            }
+
+            class Deck {
+              -Card[] cards
+              +getRemaining() number
+              +shuffle() void
+              +deal(count) Card[]
+            }
+
+            class HandEvaluator {
+              +evaluate(cards)$ HandResult
+              +calculateScore(result, cards)$ number
+              +hasPair(cards)$ boolean
+              +hasTwoPair(cards)$ boolean
+              +hasThreeOfAKind(cards)$ boolean
+              +hasStraight(cards)$ boolean
+              +hasFlush(cards)$ boolean
+              +hasFullHouse(cards)$ boolean
+              +hasFourOfAKind(cards)$ boolean
+              +hasStraightFlush(cards)$ boolean
+            }
+
+            class BalatroState {
+              &lt;&lt;interface&gt;&gt;
+              +Card[] hand
+              +Set~number~ selectedIndices
+              +number score
+              +number target
+              +number handsLeft
+              +number discardsLeft
+              +number deckRemaining
+              +boolean gameOver
+              +boolean won
+              +HandResult lastHandResult
+              +number lastPlayScore
+              +HandResult currentPreview
+            }
+
+            class HandResult {
+              &lt;&lt;interface&gt;&gt;
+              +HandType type
+              +number baseChips
+              +number multiplier
+            }
+
+            class BalatroView {
+              +setOnPlayHand(callback) void
+              +setOnDiscard(callback) void
+              +setOnNewGame(callback) void
+              +setOnSortHand(callback) void
+              +setOnCardClick(callback) void
+              +update(state) void
+            }
+
+            class HeaderRenderer {
+              +HTMLElement element
+              +update(state) void
+            }
+
+            class JokersRenderer {
+              +HTMLElement element
+            }
+
+            class ScoreRenderer {
+              +HTMLElement element
+              +update(state) void
+            }
+
+            class HandRenderer {
+              +HTMLElement element
+              +setOnCardClick(callback) void
+              +update(state) void
+            }
+
+            class ScorePreviewRenderer {
+              +HTMLElement element
+              +update(state) void
+            }
+
+            class ControlsRenderer {
+              +HTMLElement element
+              +setOnPlayHand(callback) void
+              +setOnDiscard(callback) void
+              +setOnNewGame(callback) void
+              +setOnSortHand(callback) void
+              +update(state) void
+            }
+
+            BalatroController *-- BalatroModel
+            BalatroController *-- BalatroView
+            BalatroModel *-- Deck
+            BalatroModel o-- Card
+            BalatroModel ..&gt; HandEvaluator
+            BalatroModel ..&gt; BalatroState
+            Deck o-- Card
+            HandEvaluator ..&gt; HandResult
+            BalatroView ..&gt; BalatroState
+            BalatroView *-- HeaderRenderer
+            BalatroView *-- JokersRenderer
+            BalatroView *-- ScoreRenderer
+            BalatroView *-- HandRenderer
+            BalatroView *-- ScorePreviewRenderer
+            BalatroView *-- ControlsRenderer
+        </pre>
+      </div>
+    </main>
+    <footer class="app-footer">
+      <p>Interactive Application Programming</p>
+      <p>Degree in Computer Engineering</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+          background: '#111111',
+          primaryColor: '#161616',
+          primaryTextColor: '#e6edf3',
+          primaryBorderColor: '#90fb86',
+          lineColor: '#90fb86',
+          secondaryColor: '#161616',
+          tertiaryColor: '#111111',
+          mainBkg: '#161616',
+          nodeBorder: '#90fb86',
+          titleColor: '#90fb86',
+          classText: '#e6edf3',
+          fontFamily: '"Courier New", monospace',
+        },
+      });
+    </script>
+  </body>
+</html>

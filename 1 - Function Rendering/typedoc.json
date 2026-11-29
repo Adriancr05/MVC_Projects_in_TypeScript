@@ -1,0 +1,57 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Function Rendering",
+  "entryPoints": [
+    "src"
+  ],
+  "entryPointStrategy": "expand",
+  "exclude": [
+    "**/__tests__/**"
+  ],
+  "out": "./public/docs",
+  "readme": "./readme.md",
+  "customCss": "./src/styles/docs.css",
+  "excludePrivate": false,
+  "excludeExternals": true,
+  "blockTags": [
+    "@defaultValue",
+    "@deprecated",
+    "@example",
+    "@param",
+    "@privateRemarks",
+    "@remarks",
+    "@returns",
+    "@see",
+    "@throws",
+    "@typeParam",
+    "@author",
+    "@callback",
+    "@category",
+    "@categoryDescription",
+    "@default",
+    "@document",
+    "@extends",
+    "@augments",
+    "@yields",
+    "@group",
+    "@groupDescription",
+    "@import",
+    "@inheritDoc",
+    "@jsx",
+    "@license",
+    "@module",
+    "@prop",
+    "@property",
+    "@return",
+    "@satisfies",
+    "@since",
+    "@template",
+    "@type",
+    "@typedef",
+    "@desc"
+  ],
+  "navigationLinks": {
+    "Home": "/MVC_Projects_in_TypeScript/function-rendering/",
+    "GitHub": "https://github.com/Adriancr05/MVC_Projects_in_TypeScript/tree/main/1%20-%20Function%20Rendering"
+  }
+}

@@ -1,0 +1,149 @@
+<!--
+  University of La Laguna
+  Higher School of Engineering and Technology
+  Degree in Computer Engineering
+  Interactive Application Programming
+
+  @author Adrián Castro Rodríguez
+  @since May 12 2026
+  @desc Trapezoidal Rule — UML class diagram (MVC architecture).
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Adrián Castro Rodríguez">
+    <title>Trapezoidal Rule · Diagram</title>
+    <link rel="stylesheet" href="./src/styles/theme.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Trapezoidal Rule</h1>
+      <nav class="app-nav">
+        <a href="./">Back</a>
+      </nav>
+    </header>
+    <main class="app-main">
+      <section class="diagram-intro">
+        <h2>UML Class Diagram</h2>
+        <p>Architecture of the Trapezoidal Rule application following the Model-View-Controller pattern.</p>
+      </section>
+      <div class="diagram">
+        <pre class="mermaid">
+          classDiagram
+            direction TB
+
+            class IntegralController {
+              -IntegralModel model
+              -IntegralView view
+              -render() void
+              -handleUpdate() void
+            }
+
+            class IntegralModel {
+              +CURVE_SAMPLE_COUNT$ number
+              +MAX_STEPS$ number
+              -string expression
+              -number from
+              -number to
+              -number steps
+              -number result
+              -string error
+              -TrapezoidData[] trapezoids
+              -CurvePoint[] curvePoints
+              +compute(expression, from, to, steps) void
+              +evaluateAt(x) number
+              +getState() IntegralState
+              -sampleCurve() CurvePoint[]
+            }
+
+            class IntegralState {
+              &lt;&lt;interface&gt;&gt;
+              +string expression
+              +number from
+              +number to
+              +number steps
+              +number result
+              +string error
+              +TrapezoidData[] trapezoids
+              +CurvePoint[] curvePoints
+            }
+
+            class TrapezoidData {
+              &lt;&lt;interface&gt;&gt;
+              +number x0
+              +number x1
+              +number y0
+              +number y1
+              +number area
+            }
+
+            class IntegralView {
+              -ControlsRenderer controls
+              -CanvasRenderer canvas
+              -ResultRenderer result
+              +setOnUpdate(callback) void
+              +getValues() IntegralInput
+              +update(state) void
+            }
+
+            class ControlsRenderer {
+              +HTMLElement element
+              +setOnUpdate(callback) void
+              +getValues() IntegralInput
+              +update(state) void
+            }
+
+            class CanvasRenderer {
+              +HTMLDivElement element
+              +draw(state) void
+              -resize() void
+              -drawTicks() void
+              -generateTicks(min, max, count) number[]
+            }
+
+            class ResultRenderer {
+              +HTMLElement element
+              +update(state) void
+            }
+
+            IntegralController *-- IntegralModel
+            IntegralController *-- IntegralView
+            IntegralModel ..&gt; IntegralState
+            IntegralState --&gt; TrapezoidData
+            IntegralView ..&gt; IntegralState
+            IntegralView *-- ControlsRenderer
+            IntegralView *-- CanvasRenderer
+            IntegralView *-- ResultRenderer
+        </pre>
+      </div>
+    </main>
+    <footer class="app-footer">
+      <p>Interactive Application Programming</p>
+      <p>Degree in Computer Engineering</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script>
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+          background: '#111111',
+          primaryColor: '#161616',
+          primaryTextColor: '#e6edf3',
+          primaryBorderColor: '#90fb86',
+          lineColor: '#90fb86',
+          secondaryColor: '#161616',
+          tertiaryColor: '#111111',
+          mainBkg: '#161616',
+          nodeBorder: '#90fb86',
+          titleColor: '#90fb86',
+          classText: '#e6edf3',
+          fontFamily: '"Courier New", monospace',
+        },
+      });
+    </script>
+  </body>
+</html>

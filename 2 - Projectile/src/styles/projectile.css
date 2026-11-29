@@ -1,0 +1,54 @@
+/**
+ * University of La Laguna
+ * Higher School of Engineering and Technology
+ * Degree in Computer Engineering
+ * Interactive Application Programming
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 14 2026
+ * @desc Projectile styles (on top of the shared theme).
+ */
+
+.canvas-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 160px;
+}
+
+.canvas-wrapper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.summary-canvas {
+  width: 100%;
+  height: 50px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 1.2rem;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.controls .input {
+  width: 9rem;
+  text-align: center;
+}
+
+.controls .check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.4rem;
+  cursor: pointer;
+}

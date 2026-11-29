@@ -1,0 +1,95 @@
+/**
+ * University of La Laguna
+ * Higher School of Engineering and Technology
+ * Degree in Computer Engineering
+ * Interactive Application Programming
+ *
+ * @author Adrián Castro Rodríguez
+ * @since Apr 27 2026
+ * @desc Hangman styles (on top of the shared theme).
+ */
+
+.hangman {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+.hangman__drawing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gallows {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+}
+
+.hangman__game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 520px;
+  text-align: center;
+}
+
+.hangman__game .heading { margin-bottom: 0; }
+
+.hangman__message { min-height: 1.2rem; font-size: 1rem; font-weight: bold; }
+
+.word {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.word__slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 2rem;
+  height: 2.4rem;
+  border-bottom: 2px solid var(--text);
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.word__slot--missed { color: var(--error); }
+
+.word__gap { width: 1.5rem; }
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.key {
+  width: 2.3rem;
+  height: 2.3rem;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.key:hover:not(:disabled) { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.key:disabled { cursor: default; opacity: 0.45; }
+.key--correct { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
+.key--wrong   { color: var(--error);  border-color: var(--error); }

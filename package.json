@@ -1,0 +1,17 @@
+{
+  "name": "mvc-projects-in-typescript",
+  "description": "Collection of interactive web applications written in TypeScript following the MVC pattern.",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "build:ci": "node scripts/build-site.mjs --ci",
+    "preview": "node scripts/serve-site.mjs"
+  },
+  "author": "Adrián Castro Rodríguez <alu0101649931@ull.edu.es>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

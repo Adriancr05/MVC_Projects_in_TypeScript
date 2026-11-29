@@ -1,0 +1,30 @@
+{
+  "display": "TypeScript configuration for Function Rendering (Jest tests)",
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": true,
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
+    "skipLibCheck": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": false,
+    "types": [
+      "jest",
+      "node"
+    ],
+    "rootDir": ".",
+    "outDir": "dist-test"
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

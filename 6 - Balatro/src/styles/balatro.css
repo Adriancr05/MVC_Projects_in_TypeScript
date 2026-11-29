@@ -1,0 +1,142 @@
+/**
+ * University of La Laguna
+ * Higher School of Engineering and Technology
+ * Degree in Computer Engineering
+ * Interactive Application Programming
+ *
+ * @author Adrián Castro Rodríguez
+ * @since May 5 2026
+ * @desc Balatro styles (on top of the shared theme).
+ */
+
+.balatro {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.balatro__columns {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.balatro__side { width: 25%; min-width: 160px; }
+
+.balatro__board {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.row .heading { margin-bottom: 0; }
+
+/* Statistics bar */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 0.6rem 1.2rem;
+}
+
+.stats__item { display: flex; flex-direction: column; align-items: center; }
+.stats__item .heading { margin-bottom: 0.3rem; font-size: 0.6rem; }
+.stats__deck { margin-left: auto; }
+
+/* Jokers */
+.jokers { min-height: 200px; text-align: center; }
+.jokers__icon { font-size: 2.5rem; padding: 1.5rem 0 0.5rem; opacity: 0.4; }
+
+/* Score */
+.score { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.5rem 0; }
+.score__current { font-size: 2rem; font-weight: bold; color: var(--warning); }
+.score__target { font-size: 1.1rem; color: var(--muted); }
+
+.progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  width: 0;
+  background: var(--warning);
+  transition: width 0.3s;
+}
+
+.progress__bar--done { background: var(--accent); }
+
+/* Hand */
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.card {
+  width: 70px;
+  height: 102px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.card img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.card--clickable { cursor: pointer; }
+.card--clickable:hover { border-color: var(--accent); }
+
+.card--selected,
+.card--selected:hover {
+  transform: translateY(-14px);
+  border-color: var(--warning);
+  box-shadow: 0 0 14px 4px rgba(245, 197, 66, 0.6), 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Score preview */
+.preview__formula { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.preview__total { font-size: 1rem; font-weight: bold; }
+
+/* Controls */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0.5rem;
+}
+
+.controls__message {
+  min-height: 1.4rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+@media (max-width: 760px) {
+  .balatro__columns { flex-direction: column; align-items: stretch; }
+  .balatro__side { width: auto; }
+  .jokers { min-height: 0; }
+}
