@@ -10,9 +10,13 @@
  */
 
 .balatro {
+  /* Dark "card table" green for the game boxes, so they stand out from the page background. */
+  --surface: #1a2b1e;
+  --border: #2f4d35;
   width: 100%;
   max-width: 980px;
-  margin: 0 auto;
+  /* Auto margins centre the game both ways and still allow scrolling on small screens. */
+  margin: auto;
   padding: 1rem 1.2rem;
   display: flex;
   flex-direction: column;
